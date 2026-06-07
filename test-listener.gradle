@@ -1,0 +1,7 @@
+tasks.withType(Test) {
+    afterTest { descriptor, result ->
+        if (descriptor.className == 'UnknownClass' || descriptor.className == null) {
+            throw new GradleException("No tests executed. This often means your Cucumber tags matched zero scenarios.")
+        }
+    }
+}

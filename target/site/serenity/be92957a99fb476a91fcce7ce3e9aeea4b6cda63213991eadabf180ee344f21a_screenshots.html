@@ -1,0 +1,323 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- Nivo Slider -->
+<link rel="stylesheet" href="nivo-slider/3.2/nivo-slider.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="nivo-slider/3.2/themes/default/default.css" type="text/css" media="screen" />
+<script src="nivo-slider/3.2/jquery.nivo.slider.pack.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        function getUrlVars() {
+            var vars = {};
+            var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, key, value) {
+                vars[key] = value;
+            });
+            return vars;
+        }
+
+        var screenshotIndex = getUrlVars()["screenshot"];
+
+        $(window).load(function () {
+            $('#slider').nivoSlider({
+                startSlide: screenshotIndex,
+                effect: 'fade',
+                animSpeed: 200,
+                manualAdvance: true
+            });
+        });
+
+        $(window).keydown(function(e) {
+            switch(e.which) {
+                case 37:
+                    $('a.nivo-prevNav').click();
+                    break;
+                case 39:
+                    $('a.nivo-nextNav').click();
+                    break;
+            }
+        });
+    </script>
+
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="9891c878604bf6fb76c867a74e57d93b732e2c8e8024b67849d197a427475f4c.html">Product Purchase</a></span>
+                > <span class="truncate-60"><a
+                    href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a.html">Complete purchase flow </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 06-06-2026 23:19</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Product Purchase </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                As a customer<br />
+I want to be able to add products to the cart and purchase them<br />
+So that I can complete an order successfully
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="478dede7257abe7991ff96e77edb3e3b45a1faf9c45fb039f3b47a9c2390c012.html">Firefox
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="4df2a0cb43ac9cacc5d3678afdf705c621abb9a2338e2daa1d3899f87f5b996c.html">Linux
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="34658a1663fcf042bd7acb3325affbe4e647c8acd84d0228be2f52e1381e61b9.html">10 To 30 Seconds
+                                        (Duration)
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="4986a52b33827b00e907161889d6654a4f0408604c0947e89176f138c8062c58.html">Purchase Flow Success
+                                </a>
+                                </span>
+                            </p>
+                            <p class="tag">
+                                <span class="badge tag-badge" style="background:default;"
+                                    <i class="bi bi-tag-fill"></i>&nbsp;<a class="tagLink" style="background:default;" href="e4655d781af7e24725c2bf45ab69c26d6a493f5d6cec8911a60c96220fca0efb.html">Firefox, Linux
+                                </a>
+                                </span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Complete purchase flow
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+    <div class="story-title">
+        <h3>Scenario:</h3>
+        <div class="scenario">Given the customer is on the home page<br>When the customer adds first product "&lt;firstProduct&gt;" to the cart<br>And returns to the home page<br>And adds second product "&lt;secondProduct&gt;" to the cart<br>And navigates to the cart<br>And places the order using data from "&lt;jsonFile&gt;"<br>Then the purchase success alert should display the correct details from "&lt;jsonFile&gt;"</div>
+    </div>
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+        <div class="slider-wrapper theme-default">
+            <div id="slider">
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" 1: Complete purchase flow ({firstProduct=Samsung galaxy s6, secondProduct=Nokia lumia 1520, jsonFile=checkout_data.json})" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" Given the customer is on the home page" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" customer opens the home page" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" customer opens the browser at https://www.demoblaze.com/" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" customer opens the home page (completed)" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" Given the customer is on the home page (completed)" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" When the customer adds first product &quot;Samsung galaxy s6&quot; to the cart" width="0"/>
+                <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png" title=" Customer add product to cart" width="0"/>
+                <img src="93b7093ebe8b01fc8b72407188666527f6ce778104b665046dc0e0ee5b36a755.png" title=" customer clicks on Product link for Samsung galaxy s6" width="0"/>
+                <img src="4c668c52681eea987b4363da2d53b03d34e87f918045086263d678fc151a3c3d.png" title=" customer clicks on Product link for Samsung galaxy s6 (completed)" width="0"/>
+                <img src="32902cef12b10ee8e17a894dd057046e3af39023296c8b055c6f908e11e1f50b.png" title=" customer clicks on Add to cart button" width="0"/>
+                <img src="a3bcfbfbe725284c8bd21e9fb85c8ddfed17ec2e7287d4037b154428d99a4807.png" title=" customer clicks on Add to cart button (completed)" width="0"/>
+                <img src="a3bcfbfbe725284c8bd21e9fb85c8ddfed17ec2e7287d4037b154428d99a4807.png" title=" Customer accept alert" width="0"/>
+                <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png" title=" Customer accept alert (completed)" width="0"/>
+                <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png" title=" Customer add product to cart (completed)" width="0"/>
+                <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png" title=" When the customer adds first product &quot;Samsung galaxy s6&quot; to the cart (completed)" width="0"/>
+                <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png" title=" And returns to the home page" width="0"/>
+                <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png" title=" customer clicks the home link" width="0"/>
+                <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png" title=" customer clicks on Home link" width="0"/>
+                <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png" title=" customer clicks on Home link (completed)" width="0"/>
+                <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png" title=" customer clicks the home link (completed)" width="0"/>
+                <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png" title=" And returns to the home page (completed)" width="0"/>
+                <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png" title=" And adds second product &quot;Nokia lumia 1520&quot; to the cart" width="0"/>
+                <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png" title=" Customer add product to cart" width="0"/>
+                <img src="93b7093ebe8b01fc8b72407188666527f6ce778104b665046dc0e0ee5b36a755.png" title=" customer clicks on Product link for Nokia lumia 1520" width="0"/>
+                <img src="4c668c52681eea987b4363da2d53b03d34e87f918045086263d678fc151a3c3d.png" title=" customer clicks on Product link for Nokia lumia 1520 (completed)" width="0"/>
+                <img src="51202168702002353fa23b4221b5d7d5c4485b87e23a20ad618e82e7195851f5.png" title=" customer clicks on Add to cart button" width="0"/>
+                <img src="4968745e7f6766c39f25bf3927f820f3dc90a6d19d18b47638f34a0a45cbc81b.png" title=" customer clicks on Add to cart button (completed)" width="0"/>
+                <img src="4968745e7f6766c39f25bf3927f820f3dc90a6d19d18b47638f34a0a45cbc81b.png" title=" Customer accept alert" width="0"/>
+                <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png" title=" Customer accept alert (completed)" width="0"/>
+                <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png" title=" Customer add product to cart (completed)" width="0"/>
+                <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png" title=" And adds second product &quot;Nokia lumia 1520&quot; to the cart (completed)" width="0"/>
+                <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png" title=" And navigates to the cart" width="0"/>
+                <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png" title=" customer navigates to cart" width="0"/>
+                <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png" title=" customer clicks on Cart link" width="0"/>
+                <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png" title=" customer clicks on Cart link (completed)" width="0"/>
+                <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png" title=" customer navigates to cart (completed)" width="0"/>
+                <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png" title=" And navigates to the cart (completed)" width="0"/>
+                <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png" title=" And places the order using data from &quot;checkout_data.json&quot;" width="0"/>
+                <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png" title=" Customer place order sequence" width="0"/>
+                <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png" title=" customer clicks on Place Order button" width="0"/>
+                <img src="a83de1b1e0c2ac11b06ce4738b3fbc44f63003c694566e467fd3afba1a0aac04.png" title=" customer clicks on Place Order button (completed)" width="0"/>
+                <img src="d5d22257bedf8f5a558a450e9f734cb80cfadc943b1568df9ba3ac6385109bc5.png" title=" customer enters 'John Doe' into Name input" width="0"/>
+                <img src="5c4daeeb9aac897a15cd7c470667966a2455bfe6bcbad3e7b407a4d78aab5007.png" title=" customer enters 'John Doe' into Name input (completed)" width="0"/>
+                <img src="5c4daeeb9aac897a15cd7c470667966a2455bfe6bcbad3e7b407a4d78aab5007.png" title=" customer enters 'USA' into Country input" width="0"/>
+                <img src="e09b649af2237cd6118f3982f0d4e1c931023eac4490216485c97895efbfcdc8.png" title=" customer enters 'USA' into Country input (completed)" width="0"/>
+                <img src="e09b649af2237cd6118f3982f0d4e1c931023eac4490216485c97895efbfcdc8.png" title=" customer enters 'New York' into City input" width="0"/>
+                <img src="7262637101bd339347dcc925a18dceed84dbbd2e2735420bae6739eddb2a7628.png" title=" customer enters 'New York' into City input (completed)" width="0"/>
+                <img src="7262637101bd339347dcc925a18dceed84dbbd2e2735420bae6739eddb2a7628.png" title=" customer enters '1234567890123456' into Credit card input" width="0"/>
+                <img src="673aa1b97173ac799a7b4b3e28484e46277be339b9c34ccfdc9cb9caf1d2e4f5.png" title=" customer enters '1234567890123456' into Credit card input (completed)" width="0"/>
+                <img src="673aa1b97173ac799a7b4b3e28484e46277be339b9c34ccfdc9cb9caf1d2e4f5.png" title=" customer enters '12' into Month input" width="0"/>
+                <img src="311833a1bb8ee5e721383496e54f34082c02e8e7741b79c84d7389314ad05ac9.png" title=" customer enters '12' into Month input (completed)" width="0"/>
+                <img src="311833a1bb8ee5e721383496e54f34082c02e8e7741b79c84d7389314ad05ac9.png" title=" customer enters '2025' into Year input" width="0"/>
+                <img src="a9428f8bf0d6bc4b38888bff4f3b061e01023550cbcab0a39f46a6872a8f5384.png" title=" customer enters '2025' into Year input (completed)" width="0"/>
+                <img src="a9428f8bf0d6bc4b38888bff4f3b061e01023550cbcab0a39f46a6872a8f5384.png" title=" customer clicks on Purchase button" width="0"/>
+                <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png" title=" customer clicks on Purchase button (completed)" width="0"/>
+                <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png" title=" Customer place order sequence (completed)" width="0"/>
+                <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png" title=" And places the order using data from &quot;checkout_data.json&quot; (completed)" width="0"/>
+                <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png" title=" Then the purchase success alert should display the correct details from &quot;checkout_data.json&quot;" width="0"/>
+                <img src="43d6460963efc442c023f92f58419182b2755f2f917a5e177db11ff2a7f8695d.png" title=" Then purchase alert details" width="0"/>
+                <img src="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png" title=" Then purchase alert details (completed)" width="0"/>
+                <img src="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png" title=" Then the purchase success alert should display the correct details from &quot;checkout_data.json&quot; (completed)" width="0"/>
+
+                <img src="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png" title=" 1: Complete purchase flow ({firstProduct=Samsung galaxy s6, secondProduct=Nokia lumia 1520, jsonFile=checkout_data.json}) (completed): <span class='success-color'>SUCCESS</span>" width="0"/>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 4.0.12</span>
+</div>
+</body>
+</html>

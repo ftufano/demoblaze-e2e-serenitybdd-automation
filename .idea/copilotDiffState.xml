@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/PurchaseRunner (snapshot).java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/PurchaseRunner (snapshot).java" />
+              <option name="originalContent" value="package org.example.runners;&#10;&#10;import io.cucumber.junit.CucumberOptions;&#10;import net.serenitybdd.cucumber.CucumberWithSerenity;&#10;import org.junit.runner.RunWith;&#10;&#10;@RunWith(CucumberWithSerenity.class)&#10;@CucumberOptions(&#10;        features = &quot;src/test/resources/features/purchase.feature&quot;,&#10;        glue = &quot;org.example.stepdefinitions&quot;,&#10;        snippets = CucumberOptions.SnippetType.CAMELCASE,&#10;        tags = &quot;@purchaseFlowSuccess&quot;&#10;)&#10;public class PurchaseRunner {&#10;}&#10;&#10;" />
+              <option name="updatedContent" value="package org.example.runners;&#10;&#10;import io.cucumber.junit.CucumberOptions;&#10;import net.serenitybdd.cucumber.CucumberWithSerenity;&#10;import org.junit.runner.RunWith;&#10;&#10;@RunWith(CucumberWithSerenity.class)&#10;@CucumberOptions(&#10;        features = &quot;src/test/resources/features&quot;,&#10;        glue = &quot;org.example.stepdefinitions&quot;,&#10;        snippets = CucumberOptions.SnippetType.CAMELCASE&#10;)&#10;public class PurchaseRunner {&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="/build.gradle (snapshot).kts">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/build.gradle (snapshot).kts" />
+              <option name="originalContent" value="plugins {&#10;    id(&quot;java&quot;)&#10;    id(&quot;net.serenity-bdd.serenity-gradle-plugin&quot;) version &quot;4.0.12&quot;&#10;}&#10;&#10;group = &quot;org.example&quot;&#10;version = &quot;1.0-SNAPSHOT&quot;&#10;&#10;repositories {&#10;    mavenCentral()&#10;}&#10;&#10;dependencies {&#10;    testImplementation(&quot;net.serenity-bdd:serenity-core:4.0.12&quot;)&#10;    testImplementation(&quot;net.serenity-bdd:serenity-cucumber:4.0.12&quot;)&#10;    testImplementation(&quot;net.serenity-bdd:serenity-screenplay:4.0.12&quot;)&#10;    testImplementation(&quot;net.serenity-bdd:serenity-screenplay-webdriver:4.0.12&quot;)&#10;    testImplementation(&quot;org.junit.platform:junit-platform-suite:1.10.0&quot;)&#10;    testImplementation(&quot;io.cucumber:cucumber-junit-platform-engine:7.14.0&quot;)&#10;    testImplementation(&quot;com.fasterxml.jackson.core:jackson-databind:2.16.1&quot;)&#10;    testImplementation(&quot;org.assertj:assertj-core:3.24.2&quot;)&#10;    testImplementation(&quot;org.slf4j:slf4j-simple:2.0.9&quot;)&#10;    testImplementation(&quot;junit:junit:4.13.2&quot;)&#10;&#10;    testImplementation(platform(&quot;org.junit:junit-bom:5.10.0&quot;))&#10;    testImplementation(&quot;org.junit.jupiter:junit-jupiter&quot;)&#10;    testRuntimeOnly(&quot;org.junit.platform:junit-platform-launcher&quot;)&#10;    testRuntimeOnly(&quot;org.junit.vintage:junit-vintage-engine&quot;)&#10;}&#10;&#10;tasks.test {&#10;    useJUnitPlatform()&#10;    systemProperty(&quot;cucumber.plugin&quot;, &quot;pretty&quot;)&#10;}&#10;&#10;tasks.withType&lt;JavaCompile&gt; {&#10;    sourceCompatibility = &quot;11&quot;&#10;    targetCompatibility = &quot;11&quot;&#10;}" />
+              <option name="updatedContent" value="plugins {&#10;    id(&quot;java&quot;)&#10;    id(&quot;net.serenity-bdd.serenity-gradle-plugin&quot;) version &quot;4.0.12&quot;&#10;}&#10;&#10;group = &quot;org.example&quot;&#10;version = &quot;1.0-SNAPSHOT&quot;&#10;&#10;repositories {&#10;    mavenCentral()&#10;}&#10;&#10;dependencies {&#10;    testImplementation(&quot;net.serenity-bdd:serenity-core:4.0.12&quot;)&#10;    testImplementation(&quot;net.serenity-bdd:serenity-cucumber:4.0.12&quot;)&#10;    testImplementation(&quot;net.serenity-bdd:serenity-screenplay:4.0.12&quot;)&#10;    testImplementation(&quot;net.serenity-bdd:serenity-screenplay-webdriver:4.0.12&quot;)&#10;    testImplementation(&quot;org.junit.platform:junit-platform-suite:1.10.0&quot;)&#10;    testImplementation(&quot;io.cucumber:cucumber-junit-platform-engine:7.14.0&quot;)&#10;    testImplementation(&quot;com.fasterxml.jackson.core:jackson-databind:2.16.1&quot;)&#10;    testImplementation(&quot;org.assertj:assertj-core:3.24.2&quot;)&#10;    testImplementation(&quot;org.slf4j:slf4j-simple:2.0.9&quot;)&#10;    testImplementation(&quot;junit:junit:4.13.2&quot;)&#10;&#10;    testImplementation(platform(&quot;org.junit:junit-bom:5.10.0&quot;))&#10;    testImplementation(&quot;org.junit.jupiter:junit-jupiter&quot;)&#10;    testRuntimeOnly(&quot;org.junit.platform:junit-platform-launcher&quot;)&#10;    testRuntimeOnly(&quot;org.junit.vintage:junit-vintage-engine&quot;)&#10;}&#10;&#10;tasks.test {&#10;    useJUnitPlatform()&#10;    systemProperty(&quot;cucumber.plugin&quot;, &quot;pretty&quot;)&#10;    systemProperties(System.getProperties().mapKeys { it.key.toString() })&#10;}&#10;&#10;tasks.withType&lt;JavaCompile&gt; {&#10;    sourceCompatibility = &quot;11&quot;&#10;    targetCompatibility = &quot;11&quot;&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

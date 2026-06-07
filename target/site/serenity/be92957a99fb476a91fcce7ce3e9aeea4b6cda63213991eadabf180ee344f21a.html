@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <title>Complete purchase flow</title>
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- JQuery-UI -->
+<link type="text/css" href="jqueryui/1.11.2-start/jquery-ui.min.css" rel="Stylesheet" />
+<script type="text/javascript" src="jqueryui/1.11.2-start/jquery-ui.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<!-- ImgPreview -->
+<script src="scripts/imgpreview.full.jquery.js" type="text/javascript"></script>
+</head>
+
+<body class="results-page">
+
+
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+        <span class="breadcrumbs">
+            <a href="index.html" class="breadcrumbs">Home</a>
+
+ <!-- inflection.of(breadcrumb.displayName).asATitle()-->
+            > <a href="9891c878604bf6fb76c867a74e57d93b732e2c8e8024b67849d197a427475f4c.html">Product Purchase</a>
+        > Complete purchase flow
+        </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 06-06-2026 23:19</span>
+    <br style="clear:left"/>
+</div>
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                                <div>
+                                    <h3 class="discreet-story-header">
+                                        <i class="fs-2 bi bi-chat-left-quote title-icon"></i>
+                                        <span class="story-header-title">Product Purchase </span>
+                                    </h3>
+
+                                </div>
+
+                        </td>
+                        <td valign="top">
+                            <p class="tag">
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="478dede7257abe7991ff96e77edb3e3b45a1faf9c45fb039f3b47a9c2390c012.html">Firefox
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="4df2a0cb43ac9cacc5d3678afdf705c621abb9a2338e2daa1d3899f87f5b996c.html">Linux
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="34658a1663fcf042bd7acb3325affbe4e647c8acd84d0228be2f52e1381e61b9.html">10 To 30 Seconds
+                                              (Duration)
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="4986a52b33827b00e907161889d6654a4f0408604c0947e89176f138c8062c58.html">Purchase Flow Success
+                                        </a>
+                                </span>
+                                    <span class="badge example-tag tag-badge" style="background:default;">
+                                    <i class="bi bi-tag-fill"></i>&nbsp;
+                                        <a class="tagLink" style="background:default;"
+                                           href="e4655d781af7e24725c2bf45ab69c26d6a493f5d6cec8911a60c96220fca0efb.html">Firefox, Linux
+                                        </a>
+                                </span>
+                                    <span class='context-icon'><i class='bi bi-browser-firefox' title='Firefox'></i> <i class='bi bi-ubuntu' title='Linux'></i></span>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">
+                                    Complete purchase flow
+                                        <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+
+            <!-- CAST MEMBERS -->
+            <div>&nbsp;</div>
+            <div>
+                <h3 class="discreet-story-header">
+                    <i class="fs-2 bi bi-people large-icon"></i>
+                    <span class="story-header-title">
+                        <a class="btn btn-primary" data-toggle="collapse" href="#castDetails"
+                           role="button" aria-expanded="true" aria-controls="castDetails">Cast</a>
+                    </span>
+                </h3>
+            </div>
+            <div class="collapse multi-collapse" id="castDetails">
+                <table class="cast">
+                    <tr>
+                            <td width="100%">
+                                <h4>
+                                    <i class="fs-2 bi bi-person"></i>&nbsp;
+                                    <span>
+                                        <a data-toggle="collapse" href="#abilities-customer"
+                                           aria-expanded="false" aria-controls="abilities">customer</a>
+                                        
+                                    </span>
+                                </h4>
+                                <div class="collapse multi-collapse" id="abilities-customer">
+                                        <div>
+                                            <span class="cast-description">customer can:</span>
+                                            <ul>
+                                                    <li>browse the web</li>
+                                            </ul>
+                                        </div>
+                                </div>
+                            </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        </td>
+        </tr>
+        </table>
+    </div>
+    <!-- END CAST MEMBERS -->
+
+
+</div>
+</div>
+
+<div class="clr"></div>
+
+    <div class="story-title">
+        <h3 class="story-header">Scenario Outline</h3>
+
+        <div class="scenario">Given the customer is on the home page<br>When the customer adds first product "&lt;firstProduct&gt;" to the cart<br>And returns to the home page<br>And adds second product "&lt;secondProduct&gt;" to the cart<br>And navigates to the cart<br>And places the order using data from "&lt;jsonFile&gt;"<br>Then the purchase success alert should display the correct details from "&lt;jsonFile&gt;"</div>
+
+    </div>
+
+<div id="beforetable"></div>
+
+
+        <h3 class="story-header">Examples:&nbsp;</h3>
+            <div class="requirementNarrative"></div>
+
+
+            <p class="example-tag">
+            </p>
+
+        <div class="example-table test-report">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                        <th>First Product</th>
+                        <th>Second Product</th>
+                        <th>Json File</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="test-SUCCESS"><a href="#0">1</a></td>
+                            <td class="test-SUCCESS"><a
+                                        href="#0">Samsung galaxy s6</a>
+                            </td>
+                            <td class="test-SUCCESS"><a
+                                        href="#0">Nokia lumia 1520</a>
+                            </td>
+                            <td class="test-SUCCESS"><a
+                                        href="#0">checkout_data.json</a>
+                            </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+<div id="tablecontents">
+    <div>
+        <table class="step-table">
+            <tr class="step-titles">
+                <th width="65">
+                </th>
+                <th class="step-description-column greentext">
+                    Steps
+                </th>
+
+                    <th width="150" class="greentext">Screenshots</th>
+                <th width="130" class="greentext">Outcome</th>
+                <th width="100" class="greentext"><i title="Duration" class="bi bi-stopwatch"></i></th>
+            </tr>
+            <tr class="step-table-separator">
+                <td colspan="5"></td>
+            </tr>
+
+                <tr class="test-SUCCESS">
+
+                    <td width="50" class="step-icon">
+                        <a name="0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0 success-icon"
+                                   style="margin-left: 20px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0')"
+                               style="display:block;">
+                                <span class="top-level-step">
+                                                1: Complete purchase flow ({firstProduct=Samsung galaxy s6, secondProduct=Nokia lumia 1520, jsonFile=checkout_data.json})
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=0">
+                                    <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         href="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=62">
+                                    <img src="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png"
+                                         href="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="top-level-step">SUCCESS</span></td>
+                    <td width="100"><span class="top-level-step">14s 042ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                Given the customer is on the home page
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=5">
+                                    <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         href="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">6s 101ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-0-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-0-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-0-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                customer opens the home page
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=4">
+                                    <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         href="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">5s 808ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-0-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-0-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer opens the browser at https://www.demoblaze.com/
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=3">
+                                    <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         href="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">5s 778ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-1"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-1')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-1 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-1')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                When the customer adds first product "Samsung galaxy s6" to the cart
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=6">
+                                    <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         href="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=15">
+                                    <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         href="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">2s 514ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-1" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-1-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-1-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-1-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-1-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                Customer add product to cart
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=7">
+                                    <img src="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         href="489a3dee8a944d549c85d150437d5d19c398a5ae65098cd256e9450c401012d4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=14">
+                                    <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         href="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">2s 485ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-1-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-1-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Product link for Samsung galaxy s6
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=8">
+                                    <img src="93b7093ebe8b01fc8b72407188666527f6ce778104b665046dc0e0ee5b36a755.png"
+                                         href="93b7093ebe8b01fc8b72407188666527f6ce778104b665046dc0e0ee5b36a755.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=9">
+                                    <img src="4c668c52681eea987b4363da2d53b03d34e87f918045086263d678fc151a3c3d.png"
+                                         href="4c668c52681eea987b4363da2d53b03d34e87f918045086263d678fc151a3c3d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">817ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-1-0-1"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Add to cart button
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=10">
+                                    <img src="32902cef12b10ee8e17a894dd057046e3af39023296c8b055c6f908e11e1f50b.png"
+                                         href="32902cef12b10ee8e17a894dd057046e3af39023296c8b055c6f908e11e1f50b.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=11">
+                                    <img src="a3bcfbfbe725284c8bd21e9fb85c8ddfed17ec2e7287d4037b154428d99a4807.png"
+                                         href="a3bcfbfbe725284c8bd21e9fb85c8ddfed17ec2e7287d4037b154428d99a4807.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">393ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-1-0-2"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                Customer accept alert
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=12">
+                                    <img src="a3bcfbfbe725284c8bd21e9fb85c8ddfed17ec2e7287d4037b154428d99a4807.png"
+                                         href="a3bcfbfbe725284c8bd21e9fb85c8ddfed17ec2e7287d4037b154428d99a4807.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=13">
+                                    <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         href="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">684ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-2"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-2')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-2 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-2')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                And returns to the home page
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=18">
+                                    <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         href="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=23">
+                                    <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         href="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">648ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-2" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-2-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-2-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-2-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-2-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                customer clicks the home link
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=19">
+                                    <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         href="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=22">
+                                    <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         href="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">624ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-2-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-2-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Home link
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=20">
+                                    <img src="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         href="d157ea34cacb36759933191a3aa112c2f2bac948b09615ada67e743c935e04b3.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=21">
+                                    <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         href="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">479ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-3"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-3')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-3 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-3')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                And adds second product "Nokia lumia 1520" to the cart
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=26">
+                                    <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         href="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=35">
+                                    <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         href="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">1s 344ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-3" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-3-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-3-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-3-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-3-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                Customer add product to cart
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=27">
+                                    <img src="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         href="2783d8b23a7ea6dc9c1af7192f60bc6cf928a5a9d70b8d099c0985068e92949d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=34">
+                                    <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         href="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">1s 325ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-3-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-3-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Product link for Nokia lumia 1520
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=28">
+                                    <img src="93b7093ebe8b01fc8b72407188666527f6ce778104b665046dc0e0ee5b36a755.png"
+                                         href="93b7093ebe8b01fc8b72407188666527f6ce778104b665046dc0e0ee5b36a755.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=29">
+                                    <img src="4c668c52681eea987b4363da2d53b03d34e87f918045086263d678fc151a3c3d.png"
+                                         href="4c668c52681eea987b4363da2d53b03d34e87f918045086263d678fc151a3c3d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">585ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-3-0-1"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Add to cart button
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=30">
+                                    <img src="51202168702002353fa23b4221b5d7d5c4485b87e23a20ad618e82e7195851f5.png"
+                                         href="51202168702002353fa23b4221b5d7d5c4485b87e23a20ad618e82e7195851f5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=31">
+                                    <img src="4968745e7f6766c39f25bf3927f820f3dc90a6d19d18b47638f34a0a45cbc81b.png"
+                                         href="4968745e7f6766c39f25bf3927f820f3dc90a6d19d18b47638f34a0a45cbc81b.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">407ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-3-0-2"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                Customer accept alert
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=32">
+                                    <img src="4968745e7f6766c39f25bf3927f820f3dc90a6d19d18b47638f34a0a45cbc81b.png"
+                                         href="4968745e7f6766c39f25bf3927f820f3dc90a6d19d18b47638f34a0a45cbc81b.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=33">
+                                    <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         href="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">175ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-4"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-4')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-4 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-4')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                And navigates to the cart
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=38">
+                                    <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         href="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=43">
+                                    <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         href="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">702ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-4" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-4-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-4-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-4-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-4-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                customer navigates to cart
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=39">
+                                    <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         href="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=42">
+                                    <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         href="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">683ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-4-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-4-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Cart link
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=40">
+                                    <img src="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         href="6b940016e9d15466a595129c1e6c8f7d64ec2042fb585adb085886658df6b82c.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=41">
+                                    <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         href="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">661ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-5"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-5')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-5 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-5')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                And places the order using data from "checkout_data.json"
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=46">
+                                    <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         href="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=65">
+                                    <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         href="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">2s 234ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-5" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-5-0"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-5-0')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-5-0 success-icon"
+                                   style="margin-left: 60px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-5-0')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                Customer place order sequence
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=47">
+                                    <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         href="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=64">
+                                    <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         href="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">2s 103ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-5-0" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-0"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Place Order button
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=48">
+                                    <img src="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         href="b9b14c7df474417031123594911b564637b428d56760e9c7a540a8be729b1d79.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=49">
+                                    <img src="a83de1b1e0c2ac11b06ce4738b3fbc44f63003c694566e467fd3afba1a0aac04.png"
+                                         href="a83de1b1e0c2ac11b06ce4738b3fbc44f63003c694566e467fd3afba1a0aac04.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">398ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-1"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer enters 'John Doe' into Name input
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=50">
+                                    <img src="d5d22257bedf8f5a558a450e9f734cb80cfadc943b1568df9ba3ac6385109bc5.png"
+                                         href="d5d22257bedf8f5a558a450e9f734cb80cfadc943b1568df9ba3ac6385109bc5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=51">
+                                    <img src="5c4daeeb9aac897a15cd7c470667966a2455bfe6bcbad3e7b407a4d78aab5007.png"
+                                         href="5c4daeeb9aac897a15cd7c470667966a2455bfe6bcbad3e7b407a4d78aab5007.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">261ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-2"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer enters 'USA' into Country input
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=52">
+                                    <img src="5c4daeeb9aac897a15cd7c470667966a2455bfe6bcbad3e7b407a4d78aab5007.png"
+                                         href="5c4daeeb9aac897a15cd7c470667966a2455bfe6bcbad3e7b407a4d78aab5007.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=53">
+                                    <img src="e09b649af2237cd6118f3982f0d4e1c931023eac4490216485c97895efbfcdc8.png"
+                                         href="e09b649af2237cd6118f3982f0d4e1c931023eac4490216485c97895efbfcdc8.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">142ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-3"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer enters 'New York' into City input
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=54">
+                                    <img src="e09b649af2237cd6118f3982f0d4e1c931023eac4490216485c97895efbfcdc8.png"
+                                         href="e09b649af2237cd6118f3982f0d4e1c931023eac4490216485c97895efbfcdc8.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=55">
+                                    <img src="7262637101bd339347dcc925a18dceed84dbbd2e2735420bae6739eddb2a7628.png"
+                                         href="7262637101bd339347dcc925a18dceed84dbbd2e2735420bae6739eddb2a7628.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">201ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-4"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer enters '1234567890123456' into Credit card input
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=56">
+                                    <img src="7262637101bd339347dcc925a18dceed84dbbd2e2735420bae6739eddb2a7628.png"
+                                         href="7262637101bd339347dcc925a18dceed84dbbd2e2735420bae6739eddb2a7628.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=57">
+                                    <img src="673aa1b97173ac799a7b4b3e28484e46277be339b9c34ccfdc9cb9caf1d2e4f5.png"
+                                         href="673aa1b97173ac799a7b4b3e28484e46277be339b9c34ccfdc9cb9caf1d2e4f5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">192ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-5"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer enters '12' into Month input
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=58">
+                                    <img src="673aa1b97173ac799a7b4b3e28484e46277be339b9c34ccfdc9cb9caf1d2e4f5.png"
+                                         href="673aa1b97173ac799a7b4b3e28484e46277be339b9c34ccfdc9cb9caf1d2e4f5.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=59">
+                                    <img src="311833a1bb8ee5e721383496e54f34082c02e8e7741b79c84d7389314ad05ac9.png"
+                                         href="311833a1bb8ee5e721383496e54f34082c02e8e7741b79c84d7389314ad05ac9.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">175ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-6"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer enters '2025' into Year input
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=60">
+                                    <img src="311833a1bb8ee5e721383496e54f34082c02e8e7741b79c84d7389314ad05ac9.png"
+                                         href="311833a1bb8ee5e721383496e54f34082c02e8e7741b79c84d7389314ad05ac9.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=61">
+                                    <img src="a9428f8bf0d6bc4b38888bff4f3b061e01023550cbcab0a39f46a6872a8f5384.png"
+                                         href="a9428f8bf0d6bc4b38888bff4f3b061e01023550cbcab0a39f46a6872a8f5384.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">156ms</span></td>
+                </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="110" class="step-icon">
+                        <a name="0-5-0-7"></a>
+                            <span style="margin-left: 80px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                customer clicks on Purchase button
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=62">
+                                    <img src="a9428f8bf0d6bc4b38888bff4f3b061e01023550cbcab0a39f46a6872a8f5384.png"
+                                         href="a9428f8bf0d6bc4b38888bff4f3b061e01023550cbcab0a39f46a6872a8f5384.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=63">
+                                    <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         href="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">278ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                <tr class="test-SUCCESS">
+
+                    <td width="70" class="step-icon">
+                        <a name="0-6"></a>
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-6')"
+                               style="display:block">
+                                <i class="bi bi-caret-right-square imgstepSection0-6 success-icon"
+                                   style="margin-left: 40px; float:left; padding-right:5px"></i>
+                            </a>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                            <a href="javaScript:void(0)" onClick="toggleDiv('stepSection0-6')"
+                               style="display:block;">
+                                <span class="nested-step">
+                                                Then the purchase success alert should display the correct details from "checkout_data.json"
+                                        </span>
+                            </a>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=68">
+                                    <img src="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         href="d34749ad09947f79781e477b83f8ad897c24e835e921601c1651dcbd2e0733c4.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=71">
+                                    <img src="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png"
+                                         href="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-step">408ms</span></td>
+                </tr>
+                    <tr>
+                        <td colspan="5">
+                            <table id="stepSection0-6" class="step-table-nested" style="display:none;">
+                <tr class="test-SUCCESS">
+
+                    <td width="90" class="step-icon">
+                        <a name="0-6-0"></a>
+                            <span style="margin-left: 60px;"
+                                  class="nested-group-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon ' title='SUCCESS'></i></a>
+                                </span>
+                    </td>
+
+                    <td class="step-description-column">
+                        <div class="step-description">
+                                <span class="nested-group-step">
+                                                Then purchase alert details
+                                        </span>
+                            <span class="evidence">
+                                </span>
+                        </div>
+                    </td>
+
+                        <td width="160" class="SUCCESS-text">
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=69">
+                                    <img src="43d6460963efc442c023f92f58419182b2755f2f917a5e177db11ff2a7f8695d.png"
+                                         href="43d6460963efc442c023f92f58419182b2755f2f917a5e177db11ff2a7f8695d.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                                <i class="bi bi-arrow-right"></i>
+
+                                <a href="be92957a99fb476a91fcce7ce3e9aeea4b6cda63213991eadabf180ee344f21a_screenshots.html#screenshots?screenshot=70">
+                                    <img src="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png"
+                                         href="306ffcf597dc23c88000a1a6b54ac10acea003bd79d419b5a48d4d1d79f66d5f.png"
+                                         class="screenshot"
+                                         width="48" height="48"/>
+                                </a>
+                        </td>
+                    <td width="130"><span class="nested-group-step">SUCCESS</span></td>
+                    <td width="100"><span class="nested-group-step">336ms</span></td>
+                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+            <tr class="test-SUCCESS">
+                    <td colspan="3"></td>
+                <td width="130"><span class="top-level-step"><em>SUCCESS</em></span></td>
+                <td width="100"><span class="top-level-step"><em>5.92s</em></span></td>
+            </tr>
+
+        </table>
+    </div>
+</div>
+
+<div id="beforefooter"></div>
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <span class="version">Serenity BDD version 4.0.12</span>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function toggleDiv(divId) {
+        $("#" + divId).toggle();
+        var $icon = $(".img" + divId);
+        $icon.toggleClass("bi-caret-right-square");
+        $icon.toggleClass("bi-caret-down-square");
+    }
+</script>
+
+
+<script type="text/javascript">
+    //<![CDATA[
+
+    $(document).ready(function () {
+        $('img.screenshot').imgPreview({
+            imgCSS: {
+                width: '500px'
+            },
+            distanceFromCursor: {top: 10, left: -200}
+        });
+    });
+
+    //]]>
+</script>
+<div id="imgPreviewContainer" style="position: absolute; top: 612px; left: 355px; display: none; " class=""><img
+            src="" style="display: none; "></div>
+<div id="imgPreviewContainer2" style="position: absolute; top: 925px; left: 320px; display: none; " class="">
+    <img style="width: 200px; display: none; " src=""></div>
+<div id="imgPreviewWithStyles" style="position: absolute; top: 1272px; left: 321px; display: none; " class="">
+    <img style="height: 200px; opacity: 1; display: none; " src=""></div>
+<div id="imgPreviewWithStyles2" style="display: none; position: absolute; "><img style="height: 200px; "></div>
+<div id="imgPreviewWithStyles3" style="display: none; position: absolute; "><img style="height: 200px; "></div>
+
+</div>
+</body>
+</html>

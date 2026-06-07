@@ -1,0 +1,1 @@
+rootProject.name = "demoblaze-e2e-serenitybdd-automation"
